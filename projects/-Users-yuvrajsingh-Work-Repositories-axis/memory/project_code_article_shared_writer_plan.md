@@ -1,6 +1,6 @@
 ---
 name: project-code-article-shared-writer-plan
-description: "Shared writer for code articles + missing gaps: commit 9fcc618c5 (not pushed) plus a large UNCOMMITTED set (fix proposal approved and built 2026-11-28); next = evals with approval, user app test, commit"
+description: "Shared writer for code articles + missing gaps: commit 9fcc618c5 (not pushed) plus a large UNCOMMITTED set (fixes + eval gap work built by 2026-11-29); next = eval runs with cost approval, user app test, commit; state in handoff section 2026-11-29 after the compact"
 metadata:
   node_type: memory
   type: project
