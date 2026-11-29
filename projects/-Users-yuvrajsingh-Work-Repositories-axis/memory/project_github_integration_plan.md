@@ -135,3 +135,7 @@ code-agent/ root + src/ staging applied. 1Password `Code Agent Lambda` now in Ax
 - Designs (approved, axis style: Geist, white panes + hairline, black pills, violet --ai for AI): canvas https://claude.ai/artifact/MqQPH5u2gSYZjSJNmzqack, whiteboard https://claude.ai/artifact/NQoZNpd6Y5dQTXCan5sL8i, local copy `.claude/handoffs/generate-from-code-designs/`.
 - Build order (user): article level, then its evals/tests, user tests it, then collection level (same), then KB level.
 - NEXT: build the article level on new branch `ys/feat/article-from-code` from master in worktree ~/Work/Repositories/axis-gh-integration. Ask cost before any eval or E2E run.
+
+
+## 2026-11-29 19:05 IST state (supersedes "article level first")
+Feature 4 is built at all three levels (article, collection, whole help center) plus article redraft, the shared title rule and the visible "Writing instructions" plan contract. All of it is uncommitted on `ys/feat/article-from-code` in the `axis-gh-integration` worktree (4 uncommitted migrations, applied on the sandbox DB only). No real help center research run was made. NEXT: the user's test in the app, then one commit when they ask. Full file list and what is not built: handoff file, section "2026-11-29 19:05".
