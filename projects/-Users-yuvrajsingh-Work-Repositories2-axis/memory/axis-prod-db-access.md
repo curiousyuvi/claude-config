@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 39cb188d-cdf9-4253-8cb0-afeba2bc2e12
-  modified: 2026-08-11T12:16:05.823Z
+  modified: 2026-12-02T20:50:48.500Z
 ---
 
 Axis production Postgres is **PlanetScale**, not a Railway service — Railway's
@@ -24,6 +24,7 @@ which refuses anything but SELECT/SHOW/EXPLAIN/WITH and sets a READ ONLY session
 For writes, `psql` (via `brew install libpq && brew link --force libpq`) with
 `PGPASSWORD="$DB_PASSWORD" PGSSLMODE=require`.
 
-Claude's own shell cannot hold the 1Password session — the user runs these in a
-separate authenticated terminal and pastes output back. The `!` prefix does not
-help, since it shares Claude's unauthenticated shell.
+Since the 1Password app CLI integration ([[axis-local-dev-control]]), Claude's own
+shell can run the read path: `cd apps/backend && APP_ENV=production pnpm -s query -q "..."`
+with the sandbox off worked on 2026-12-03. The user asked Claude to run prod reads
+itself that day. Writes still need the user's explicit go-ahead each time.
