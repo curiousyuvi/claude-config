@@ -1,5 +1,8 @@
 # Memory index
 
+## App session check (ACTIVE, resume here)
+- [Learned session probe replaces keyword sign-in detection: ONE PR, step 0 = Firecrawl spike](project_app_session_check_plan.md) — plan in .claude/handoffs/session-probe-plan.md
+
 ## Knowledge gaps article-edits redesign (ACTIVE, resume here)
 - [Gap fixes: #2288, #2292, GitHub PR #2295 merged; NEXT = note-plan middle-path PR](project_gap_edit_screenshots_regression.md) — resume from the last NEXT block inside (rethink first)
 - [Cleanup PR #2245 MERGED; prod GitHub testing next](project_gap_legacy_cleanup_pr.md) — prod GitHub App public since 2026-11-23; PR replay bin script offered
