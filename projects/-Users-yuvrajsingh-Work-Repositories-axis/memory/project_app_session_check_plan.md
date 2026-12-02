@@ -8,6 +8,8 @@ metadata:
   modified: 2026-12-02T15:18:53.353Z
 ---
 
+**MERGED 2026-12-02 22:42 UTC as 3c3d2272d (PR #2396), deploying.** Left over: commit 9973e8f51 (re-confirm when a renewal is refused during the confirm wait) missed the merge; it sits alone on the re-created remote branch ys/fix/app-session-check and needs its own PR. Open product question: require a learned probe for password sign-ins (CodeRabbit thread 4777020142). Post-deploy: Groove connection re-sign-in, ticket 305 run, SigNoz session-check logs.
+
 Active as of 2026-12-02. Groove org (019edaf0-…) connection kept going "disconnected": Groove ticket 305 held a Slack email with a "Log in" link, `isSignedIn` read the valid session as signed out, `openSignInForm` clicked it, `leftTheApp` masked the real error. Logs proved the session was valid (`/oauth/token: 200`).
 
 User rejected a narrow fix: the whole keyword/URL-regex session detection in `apps/backend/src/modules/app-capture/application/sign-in/app-sign-in.ts` must go. Approved design: a learned session probe (GET that succeeds with session, 401/403/redirect without), request mode (cookie apps) or observed mode (bearer apps), three answers SIGNED_IN / SIGNED_OUT / UNKNOWN, stored sign-in address, new `sessionCheck` jsonb column.
