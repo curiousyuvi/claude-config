@@ -16,4 +16,6 @@ Local spike (`apps/backend/bin/session-probe-spike.local.ts`, output `~/.cache/s
 
 **Why:** keyword rules read customer data and have only two answers, so they mark live sessions dead.
 
+**State 2026-12-02 evening:** BUILT in working tree, uncommitted, all specs green; see "Build state" at the end of the handoff plan. Next: sandbox sign-ins on the 3 apps, eval (ask cost), commit (ask).
+
 **How to apply:** user wants a SINGLE PR on `ys/fix/app-session-check`, six commits, no shadow mode. Step 0 first: confirm a request can be sent from inside the Firecrawl remote browser (CDP `Network.loadNetworkResource`, clean context, or in-page fetch), never from the backend (SSRF). Firecrawl key needs `op run` in the user's terminal tab. Ask cost approval before any eval run. Related: [[project-capture-signin-dead-hold]].
