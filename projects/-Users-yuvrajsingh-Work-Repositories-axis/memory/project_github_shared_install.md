@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 2faec606-0b0e-427f-99d0-2ae167fe7b2b
-  modified: 2026-12-03T14:02:52.411Z
+  modified: 2026-12-03T14:52:18.007Z
 ---
 
 Started 2026-12-03. Customer case: two products' repos in one GitHub org, one Helply workspace per product. GitHub allows one install of an app per account (confirmed with a real prod callback on 2026-12-01: `setup_action=update` + existing `installation_id`, refused only by our own `account_taken` check).
@@ -22,7 +22,9 @@ Built (uncommitted, branch `ys/feat/github-shared-install` off origin/master 43b
 
 2026-12-03 strict review (fresh subagent) found 10 genuine issues, all fixed: install-scoped advisory lock (`lockGithubInstall`, shared `advisoryLock`) in `leave` and `bind`; bind re-reads the install from GitHub under the lock; `leave` uninstalls inside its transaction; `claim(orgId, installationId, claimant, installer): boolean` and the callback decides REINSTALL vs `awaitConfirmation`; `GithubManagerAuthority.holds`; one `liveOrgIdsOn` helper; split ROUTED_ACTIONS; org-keyed authority mock; forced race test proven to fail without the lock. Left as follow-up: Slack processor keeps its own delivery lifecycle copy (could use `processWebhookEventDelivery` after merge).
 
-NEXT: live test with two local workspaces (needs the user's browser for GitHub OAuth), then commit/PR only on the user's word.
+LIVE TEST PASSED 2026-12-03 (local, Dev app): CSES Check + new workspace "Second" both bound to install 188663353; one installation_repositories.removed event made 2 deliveries, both completed; disconnecting CSES Check kept the GitHub install, disconnecting Second uninstalled it (Dev app now has 0 installs). Never use the local Seed org for GitHub tests: it holds a fake kroto-learn connection (install 1) for evals, and connecting another account would delete it. The user's other dev server runs from ~/Work/Repositories2/axis and owns the callback hostnames; it must be stopped (ask) before a live test here. Migration20261203134932_GithubSharedInstall is applied to the local `axis` DB.
+
+NEXT: commit/PR only on the user's word.
 
 **Why:** customers with several products in one GitHub org need each product's workspace connected.
 **How to apply:** do not re-ask the settled points above. Related: [[project-github-integration-plan]].
