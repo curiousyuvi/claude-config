@@ -20,6 +20,8 @@ Verified facts: installation tokens of one install share one rate-limit counter 
 
 Built (uncommitted, branch `ys/feat/github-shared-install` off origin/master 43b6a3905): migration `Migration20261203134932_GithubSharedInstall` (drops the two partial unique indexes), lifecycle `claim(…, announced)`/`detach`/`otherLiveOrgs`, fan-out intake via `WebhookFanoutIntakeService`, `WebhookEventProcessor.processWebhookEventDelivery`, `sharedInstall` on the overview, web copy, wiki. Unit + DB tests green.
 
+2026-12-03 strict review (fresh subagent) found 10 genuine issues, all fixed: install-scoped advisory lock (`lockGithubInstall`, shared `advisoryLock`) in `leave` and `bind`; bind re-reads the install from GitHub under the lock; `leave` uninstalls inside its transaction; `claim(orgId, installationId, claimant, installer): boolean` and the callback decides REINSTALL vs `awaitConfirmation`; `GithubManagerAuthority.holds`; one `liveOrgIdsOn` helper; split ROUTED_ACTIONS; org-keyed authority mock; forced race test proven to fail without the lock. Left as follow-up: Slack processor keeps its own delivery lifecycle copy (could use `processWebhookEventDelivery` after merge).
+
 NEXT: live test with two local workspaces (needs the user's browser for GitHub OAuth), then commit/PR only on the user's word.
 
 **Why:** customers with several products in one GitHub org need each product's workspace connected.
