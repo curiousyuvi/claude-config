@@ -4,7 +4,7 @@
 - [Learned session probe replaces keyword sign-in detection: ONE PR, step 0 = Firecrawl spike](project_app_session_check_plan.md) — plan in .claude/handoffs/session-probe-plan.md; PR #2396 MERGED 2026-12-02 (3c3d2272d); follow-up #2398 MERGED 2026-12-03 (c36514367); next = post-deploy checks
 
 ## GitHub shared install (ACTIVE, resume here)
-- [GitHub shared install: PR GrooveHQ/axis#2408 open (f44ed29d8), live test passed; NEXT = CI, screenshots, review](project_github_shared_install.md) — includes the pull_request.closed routing fix
+- [GitHub shared install: PR GrooveHQ/axis#2408 open (f44ed29d8), live test passed; NEXT = CI, review (no screenshots)](project_github_shared_install.md) — includes the pull_request.closed routing fix
 
 ## Knowledge gaps article-edits redesign (ACTIVE, resume here)
 - [Gap fixes: #2288, #2292, GitHub PR #2295 merged; NEXT = note-plan middle-path PR](project_gap_edit_screenshots_regression.md) — resume from the last NEXT block inside (rethink first)

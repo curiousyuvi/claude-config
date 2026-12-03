@@ -26,7 +26,7 @@ LIVE TEST PASSED 2026-12-03 (local, Dev app): CSES Check + new workspace "Second
 
 2026-12-03: committed f44ed29d8 and opened GrooveHQ/axis#2408 (user said "go ahead"). PR body says screenshots of the two text changes (shared Disconnect dialog, account_taken toast) are owed.
 
-NEXT: CI on #2408, screenshots, review.
+NEXT: CI on #2408, review. User said no screenshots needed (2026-12-03).
 
 **Why:** customers with several products in one GitHub org need each product's workspace connected.
 **How to apply:** do not re-ask the settled points above. Related: [[project-github-integration-plan]].
