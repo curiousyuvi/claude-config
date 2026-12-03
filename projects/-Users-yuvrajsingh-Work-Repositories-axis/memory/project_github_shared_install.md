@@ -1,11 +1,11 @@
 ---
 name: project-github-shared-install
-description: "One GitHub install shared by several Helply workspaces: rule 1 chosen 2026-12-03, built on ys/feat/github-shared-install, uncommitted; includes the pull_request.closed routing fix"
+description: "One GitHub install shared by several Helply workspaces: rule 1 chosen 2026-12-03, PR GrooveHQ/axis#2408 open (f44ed29d8); includes the pull_request.closed routing fix"
 metadata:
   node_type: memory
   type: project
   originSessionId: 2faec606-0b0e-427f-99d0-2ae167fe7b2b
-  modified: 2026-12-03T14:57:26.714Z
+  modified: 2026-12-03T14:58:39.863Z
 ---
 
 Started 2026-12-03. Customer case: two products' repos in one GitHub org, one Helply workspace per product. GitHub allows one install of an app per account (confirmed with a real prod callback on 2026-12-01: `setup_action=update` + existing `installation_id`, refused only by our own `account_taken` check).
