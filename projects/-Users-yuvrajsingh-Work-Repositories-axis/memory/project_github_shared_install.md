@@ -1,0 +1,26 @@
+---
+name: project-github-shared-install
+description: "One GitHub install shared by several Helply workspaces: rule 1 chosen 2026-12-03, built on ys/feat/github-shared-install, uncommitted; includes the pull_request.closed routing fix"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 2faec606-0b0e-427f-99d0-2ae167fe7b2b
+  modified: 2026-12-03T14:02:52.411Z
+---
+
+Started 2026-12-03. Customer case: two products' repos in one GitHub org, one Helply workspace per product. GitHub allows one install of an app per account (confirmed with a real prod callback on 2026-12-01: `setup_action=update` + existing `installation_id`, refused only by our own `account_taken` check).
+
+Decisions (user, 2026-12-03):
+- Option 1: many workspaces share one install, each keeps its own connection row, repos, links.
+- Rule 1 for who may attach another workspace: the recorded installer/approved requester, OR a member holding `knowledge_base.manage_code_sources` in a workspace already live on the install. Repo admin filtering (rule 2) and org-owner check ("Members: read") were rejected.
+- The pull_request routing bug goes in the SAME PR (user chose "big PR"). Prod proof: 58 `pull_request.closed` deliveries in 7 days, all routing_target none; the merged-PR code check never started.
+- Finish connecting stays unchanged on purpose (held installs still skipped; sharing goes through Connect).
+
+Verified facts: installation tokens of one install share one rate-limit counter (tested 2026-12-03 with the Dev app `helply-development`, install 188638785 on GrooveHQ, still installed). Dev app had 0 installs before the user reinstalled it.
+
+Built (uncommitted, branch `ys/feat/github-shared-install` off origin/master 43b6a3905): migration `Migration20261203134932_GithubSharedInstall` (drops the two partial unique indexes), lifecycle `claim(…, announced)`/`detach`/`otherLiveOrgs`, fan-out intake via `WebhookFanoutIntakeService`, `WebhookEventProcessor.processWebhookEventDelivery`, `sharedInstall` on the overview, web copy, wiki. Unit + DB tests green.
+
+NEXT: live test with two local workspaces (needs the user's browser for GitHub OAuth), then commit/PR only on the user's word.
+
+**Why:** customers with several products in one GitHub org need each product's workspace connected.
+**How to apply:** do not re-ask the settled points above. Related: [[project-github-integration-plan]].
