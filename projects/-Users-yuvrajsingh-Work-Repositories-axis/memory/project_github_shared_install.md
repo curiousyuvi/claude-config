@@ -26,7 +26,7 @@ LIVE TEST PASSED 2026-12-03 (local, Dev app): CSES Check + new workspace "Second
 
 2026-12-03: committed f44ed29d8 and opened GrooveHQ/axis#2408 (user said "go ahead"). PR body says screenshots of the two text changes (shared Disconnect dialog, account_taken toast) are owed.
 
-NEXT: CI on #2408, review. Auto-fix ON. d055bc452 fixed CodeRabbit 1 (sharer check under lock) + 3 (intake confirms late waiter); declined 2 (Finish skips held installs, user decision). Replies posted, threads NOT resolved by me.
+2026-12-03: #2408 MERGED (CodeRabbit approved, all threads resolved). NEXT = post-deploy checks: migration applied, pull_request.closed deliveries routed+completed, no failed github deliveries, old eventId-only jobs drained; tell the customer from 2026-12-01 to retry Connect. Open edge: same-ms waits by one person in two workspaces (intake picks newest only).
 
 **Why:** customers with several products in one GitHub org need each product's workspace connected.
 **How to apply:** do not re-ask the settled points above. Related: [[project-github-integration-plan]].
