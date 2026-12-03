@@ -8,7 +8,7 @@ metadata:
   modified: 2026-12-02T15:18:53.353Z
 ---
 
-**MERGED 2026-12-02 22:42 UTC as 3c3d2272d (PR #2396), deploying.** Follow-up PR #2398 (branch ys/fix/session-check-renewal-race, worktree ../axis-renewal-race): renewal-refused-during-confirm race + probe-less sign-in refused when it comes back to the signed-out landing address with the same sign-in link (user chose this over requiring a probe, since apps with a backend on another site, like Supabase or Firebase, learn no probe). Possible later: narrow the query-skip rule in AppReads (it drops Next.js ?_rsc= reads; InstantDocs fell from 15 probes to 1). Post-deploy: Groove connection re-sign-in, ticket 305 run, SigNoz session-check logs.
+**MERGED 2026-12-02 22:42 UTC as 3c3d2272d (PR #2396), deploying.** Follow-up PR #2398 MERGED 2026-12-03 12:53 UTC as c36514367 (worktree removed): renewal-refused-during-confirm race + probe-less sign-in refused when it comes back to the signed-out landing address with the same sign-in link (user chose this over requiring a probe, since apps with a backend on another site, like Supabase or Firebase, learn no probe). Possible later: narrow the query-skip rule in AppReads (it drops Next.js ?_rsc= reads; InstantDocs fell from 15 probes to 1). Post-deploy: Groove connection re-sign-in, ticket 305 run, SigNoz session-check logs.
 
 Active as of 2026-12-02. Groove org (019edaf0-…) connection kept going "disconnected": Groove ticket 305 held a Slack email with a "Log in" link, `isSignedIn` read the valid session as signed out, `openSignInForm` clicked it, `leftTheApp` masked the real error. Logs proved the session was valid (`/oauth/token: 200`).
 

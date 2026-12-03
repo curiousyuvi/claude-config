@@ -1,7 +1,7 @@
 # Memory index
 
 ## App session check (ACTIVE, resume here)
-- [Learned session probe replaces keyword sign-in detection: ONE PR, step 0 = Firecrawl spike](project_app_session_check_plan.md) — plan in .claude/handoffs/session-probe-plan.md; PR #2396 MERGED 2026-12-02 (3c3d2272d); follow-up PR #2398 open
+- [Learned session probe replaces keyword sign-in detection: ONE PR, step 0 = Firecrawl spike](project_app_session_check_plan.md) — plan in .claude/handoffs/session-probe-plan.md; PR #2396 MERGED 2026-12-02 (3c3d2272d); follow-up #2398 MERGED 2026-12-03 (c36514367); next = post-deploy checks
 
 ## Knowledge gaps article-edits redesign (ACTIVE, resume here)
 - [Gap fixes: #2288, #2292, GitHub PR #2295 merged; NEXT = note-plan middle-path PR](project_gap_edit_screenshots_regression.md) — resume from the last NEXT block inside (rethink first)
