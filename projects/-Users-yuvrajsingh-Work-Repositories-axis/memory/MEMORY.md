@@ -1,7 +1,7 @@
 # Memory index
 
 ## Audit fixes (ACTIVE, resume here)
-- [Audit fix plan: all items decided 2026-12-04, 9 PRs in order](project_audit_fix_plan.md) — decisions in .claude/handoffs/audit-2026-12-02/decisions-2026-12-04.md; NEXT = PR 1 gap review/publish safety
+- [Audit fixes: PRs GrooveHQ/axis#2432 (gaps) + #2433 (capture/GitHub) OPEN 2026-12-04](project_audit_fix_plan.md) — state in .claude/handoffs/audit-2026-12-02/decisions-2026-12-04.md (last section); open: finding 18 decision, picture-run follow-up
 
 ## App session check (ACTIVE, resume here)
 - [Learned session probe replaces keyword sign-in detection: ONE PR, step 0 = Firecrawl spike](project_app_session_check_plan.md) — plan in .claude/handoffs/session-probe-plan.md; PR #2396 MERGED 2026-12-02 (3c3d2272d); follow-up #2398 MERGED 2026-12-03 (c36514367); next = post-deploy checks
