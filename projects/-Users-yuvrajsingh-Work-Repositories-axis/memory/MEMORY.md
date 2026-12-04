@@ -121,6 +121,7 @@
 - [Shared schema imported by backend: bare `shared/...` sibling imports](project_shared_schema_backend_import_style.md) — strip-types won't map relative `.js`
 - [OpenAPI gen needs response types re-exported from *.dto.ts](project_openapi_dto_glob.md)
 - [MikroORM snapshot regen = machine drift accepted](project_mikroorm_snapshot_local_drift.md) — replica DB for clean migrations; --no-verify OK
+- [migration:up from a worktree rewrites .snapshot-axis.json](project_migration_up_rewrites_snapshot.md) — check git diff --stat after; restore from base, regenerate via migration:create
 - [Master pull corrupts .snapshot-axis.json](project_mikroorm_snapshot_merge_corruption.md) — rebuild deterministically from master snapshot + your tables
 - [Migration Drift gate: hand-added CHECKs must be on the entity](project_migration_drift_entity_checks.md) — `checks:[...]` like note.entity
 - [Generated column gotchas](project_generated_column_drift_and_ordering.md) — varchar needs `::text`; functions before schema
