@@ -1,6 +1,6 @@
 ---
 name: project-audit-fix-plan
-description: "Gaps/capture/GitHub audit fix plan, user decisions made 2026-12-04, 9 PRs in order; resume from the decisions file"
+description: "Gaps/capture/GitHub audit fixes MERGED 2026-12-08 (#2432, #2433, #2435); deferred items listed inside"
 metadata:
   node_type: memory
   type: project
@@ -16,3 +16,6 @@ Decisions and the 9-PR order live in `.claude/handoffs/audit-2026-12-02/decision
 
 **Why:** the user wants each fix confirmed and done in the agreed order, structure work only together with the bug fix in the same area.
 **How to apply:** start with PR 1 (gap review and publish safety). Before PR 5, inspect the two skip-worktree GitHub files. Ask cost before any eval run (C2, C5) [[feedback_ask_before_any_eval_run]]. C1 needs the Firecrawl rate from the user. Never commit without asking [[feedback_no_git_writes_without_permission]].
+
+**Status 2026-12-08: DONE.** Merged #2432 (a5cce6843), #2433 (f3d6cf017, includes capture-agent tuning), #2435 (6d9936437). Worktrees and branches removed; uncommitted turn-warnings diff backed up in ~/Work/Repositories/axis-local-backups/capture-agent-turn-warnings-uncommitted-2026-12-08.diff.
+Deferred, accepted by the user: publish vs withdrawal race (needs one lock order across all publish paths); kept-edit drafting window. Unverified: prod row count for the GapSkippedAndReopened backfill lock, Railway env overrides for the Firecrawl rate, SigNoz alerts filtering on the ArticleScreenshotsService logger. Preview teardown workflow fails: RAILWAY_API_TOKEN secret unauthorized.
