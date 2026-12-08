@@ -1,5 +1,8 @@
 # Memory index
 
+## Gap trigger dedup (review done, nothing built)
+- [Changelog + GitHub PR triggers, cross-source dedup review for Tirth](project_gap_trigger_dedup_review.md) — 2026-12-08 findings; user picks build order
+
 ## Audit fixes (done)
 - [Audit fixes: #2432, #2433, #2435 MERGED 2026-12-08](project_audit_fix_plan.md) — deferred races and unverified prod checks listed inside
 
