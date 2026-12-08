@@ -1,16 +1,18 @@
 ---
 name: project-gap-trigger-dedup-review
-description: "2026-12-08 review for Tirth of changelog + GitHub PR gap triggers and cross-source dedup; findings given, nothing built yet"
+description: "Changelog + GitHub PR gap triggers and cross-source dedup; BUILT 2026-12-09 in worktree ../axis-gap-triggers (ys/fix/gap-trigger-dedup), uncommitted, one PR"
 metadata:
   node_type: memory
   type: project
   originSessionId: d3da3657-c365-4f13-9dbf-2949f7aa4d18
-  modified: 2026-12-08T18:21:19.924Z
+  modified: 2026-12-08T19:34:59.237Z
 ---
 
-Tirth asked (2026-12-08) how the changelog trigger works with GitHub code reading, and that gap triggers from different sources (changelog, merged PRs, later tickets) must not open duplicate gaps.
+Tirth asked (2026-12-08) how the changelog trigger works with GitHub code reading, and that gap triggers from different sources must not open duplicate gaps. User approved building all fixes in ONE PR.
 
-Findings given in chat, nothing built yet: changelog scan never reads code; cross-source dedup is only block-hash overlap in `KnowledgeGapWriter.record`; `gap.release` is a single FK (second trigger is not recorded); a newer release merged into a drafted gap is dropped (stale fix); dismissed gaps are not checked; `fixedSinceEvidence` skips change-driven verdicts; changelog re-scrapes linked pages of known entries nightly; UI says changelog finds "new features" but the scan never opens missing-article gaps.
+Built 2026-12-09, uncommitted, in worktree `/Users/yuvrajsingh/Work/Repositories/axis-gap-triggers` on `ys/fix/gap-trigger-dedup` (from origin/master 8c390270b): `knowledge_gap_release_links` (gap has many releases, `release_id` dropped with backfill, migration Migration20261208191408), known-problems context for release scan + PR review + new changelog code check (`known` number on findings), writer rules (dismissed recently, fixed after change, named known gap merges and marks drafted fix outdated), changelog reads only new entries' pages, `CodeChangelogService` (run kind `changelog`, falls back to text scan). Weekly code verify deliberately gets NO known list (its check status counts every problem).
 
-**Why:** next session may be asked to build the fixes.
-**How to apply:** re-check these against the code before building; the user decides the order.
+Checks run: backend + web typecheck, biome errors clean, 3356+ tests pass, migration up/down + drift check clean on scratch DB. Not done: commit/PR (ask), screenshot of one web label (user verifies UI), evals (ask with cost first).
+
+**Why:** next session may resume to commit and open the PR.
+**How to apply:** ask before commit; run humanizer on PR text; no em dashes.
