@@ -17,3 +17,6 @@ force-resolve) and Sonar until green. Evals NOT run: user declined the eval ques
 any eval. Web label screenshot is the user's to take.
 
 Related: [[project-knowledge-gaps-feature]]
+
+2026-12-09 d0e37ef48: per Sonar, knowledge_gaps.release_id is KEPT (entity prop `legacyRelease`, unused) for one
+release. FOLLOW-UP PR after deploy: re-run the link backfill (on conflict do nothing), then drop the column + prop.
