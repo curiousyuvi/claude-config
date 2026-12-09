@@ -20,3 +20,11 @@ Related: [[project-knowledge-gaps-feature]]
 
 2026-12-09 d0e37ef48: per Sonar, knowledge_gaps.release_id is KEPT (entity prop `legacyRelease`, unused) for one
 release. FOLLOW-UP PR after deploy: re-run the link backfill (on conflict do nothing), then drop the column + prop.
+
+2026-12-09: USER ASKED ME TO REMEMBER: open the follow-up PR once #2509 is merged AND deployed to production.
+Follow-up = (1) migration: re-run `insert into knowledge_gap_release_links (org_id, gap_id, release_id, created_at,
+updated_at) select org_id, id, release_id, created_at, created_at from knowledge_gaps where release_id is not null
+on conflict do nothing`, then drop knowledge_gaps.release_id (generate via migration:create after removing the
+`legacyRelease` prop from knowledge-gap.entity.ts, then add the insert before the drop); (2) update the wiki line
+in system-knowledge-gaps.md about legacyRelease. Bring it up at the start of the next session on this work.
+E2E test (2026-12-09) passed on a DB copy; axis_e2e dropped, nothing left over.
