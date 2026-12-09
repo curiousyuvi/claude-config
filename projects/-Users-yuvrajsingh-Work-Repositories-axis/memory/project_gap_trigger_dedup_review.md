@@ -28,3 +28,6 @@ on conflict do nothing`, then drop knowledge_gaps.release_id (generate via migra
 `legacyRelease` prop from knowledge-gap.entity.ts, then add the insert before the drop); (2) update the wiki line
 in system-knowledge-gaps.md about legacyRelease. Bring it up at the start of the next session on this work.
 E2E test (2026-12-09) passed on a DB copy; axis_e2e dropped, nothing left over.
+
+2026-12-10: #2509 MERGED (906620b5e) and deploying. Follow-up PR OPENED: https://github.com/GrooveHQ/axis/pull/2524
+(branch ys/fix/drop-gap-release-id, commit ddfc10ace, Migration20261209210608). MERGE ONLY after #2509 is fully deployed.

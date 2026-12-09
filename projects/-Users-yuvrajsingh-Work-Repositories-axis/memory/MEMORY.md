@@ -1,7 +1,7 @@
 # Memory index
 
 ## Gap trigger dedup (ACTIVE, resume here)
-- [Changelog + PR triggers dedup: PR GrooveHQ/axis#2509 open, Auto-fix on](project_gap_trigger_dedup_review.md) — REMIND USER: open the release_id drop follow-up PR once #2509 is deployed
+- [Changelog + PR triggers dedup: #2509 MERGED 2026-12-10; follow-up GrooveHQ/axis#2524 (drop release_id) open](project_gap_trigger_dedup_review.md) — merge #2524 only after #2509 is fully deployed
 
 ## Audit fixes (done)
 - [Audit fixes: #2432, #2433, #2435 MERGED 2026-12-08](project_audit_fix_plan.md) — deferred races and unverified prod checks listed inside
