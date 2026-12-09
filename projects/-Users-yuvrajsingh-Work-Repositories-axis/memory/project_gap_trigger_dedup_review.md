@@ -31,3 +31,5 @@ E2E test (2026-12-09) passed on a DB copy; axis_e2e dropped, nothing left over.
 
 2026-12-10: #2509 MERGED (906620b5e) and deploying. Follow-up PR OPENED: https://github.com/GrooveHQ/axis/pull/2524
 (branch ys/fix/drop-gap-release-id, commit ddfc10ace, Migration20261209210608). MERGE ONLY after #2509 is fully deployed.
+
+2026-12-10: #2524 (drop release_id) MERGED too. This work is DONE; nothing left except optional evals of the new prompts.
