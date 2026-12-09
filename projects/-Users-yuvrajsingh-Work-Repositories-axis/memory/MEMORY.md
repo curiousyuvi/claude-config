@@ -1,7 +1,7 @@
 # Memory index
 
 ## Gap trigger dedup (ACTIVE, resume here)
-- [Changelog + GitHub PR triggers, cross-source dedup: BUILT, uncommitted](project_gap_trigger_dedup_review.md) — worktree ../axis-gap-triggers, ys/fix/gap-trigger-dedup; next = ask to commit + open one PR
+- [Changelog + GitHub PR triggers, cross-source dedup: review fixes in progress, uncommitted](project_gap_trigger_dedup_review.md) — worktree ../axis-gap-triggers; NEXT list inside (regen migration, tests, wiki, PR + auto-fix loop)
 
 ## Audit fixes (done)
 - [Audit fixes: #2432, #2433, #2435 MERGED 2026-12-08](project_audit_fix_plan.md) — deferred races and unverified prod checks listed inside
