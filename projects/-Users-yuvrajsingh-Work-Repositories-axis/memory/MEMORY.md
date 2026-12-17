@@ -3,6 +3,9 @@
 ## Gap trigger dedup (done)
 - [Changelog + PR triggers dedup: #2509 + follow-up #2524 MERGED 2026-12-10](project_gap_trigger_dedup_review.md) — done; evals of the new prompts never run
 
+## Helply KB image restore (ACTIVE)
+- [Helply KB images lost edit data to an MCP run; restore planned (2026-12-17)](project_helply_kb_mcp_image_restore.md) — old assets intact; script via ArticleLiveEditService, dry run first
+
 ## Audit fixes (done)
 - [Audit fixes: #2432, #2433, #2435 MERGED 2026-12-08](project_audit_fix_plan.md) — deferred races and unverified prod checks listed inside
 
