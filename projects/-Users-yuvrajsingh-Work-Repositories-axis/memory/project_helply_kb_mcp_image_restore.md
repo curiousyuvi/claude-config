@@ -5,14 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 3b074333-303e-461f-bdc5-ca04c7b22f05
-  modified: 2026-12-17T14:22:11.930Z
+  modified: 2026-12-17T14:38:45.369Z
 ---
 
 On 2026-12-15 17:00 UTC and 2026-12-16 06:00 UTC a Claude Code session on the Helply MCP server (client id `https://claude.ai/oauth/claude-code-client-metadata`, agent 01a275a0-4033-715b-8304-8a84045ccc56) uploaded gradient-framed WebP pictures (`upload_kb_file`) and swapped every image in KB 01a2528c-e7c0-75d6-a3c8-502a9df2daad (`update_kb_article` + publish). `<img assetRef>` makes plain nodes, so all 544 images lost `edit` and `capture`; the background editor then opens a padding-0 default and seems broken.
 
 Old data: the last kb_article_versions row per article with `sourceUrl` (73 articles, 544 imgs, 15 Dec 17:22) holds full nodes; all 1,088 assets (rendered + source) present and not quarantined on 2026-12-17, kept alive by kb_article_versions.asset_ids.
 
-ON HOLD (2026-12-17): wait until the custom-wallpaper background editor work (another clone/agent, branch likely ys/feat/kb-custom-backgrounds) is merged. Then the restore must not just revert: it restores `edit`/`capture` AND sets each edit's background to the gradient/wallpaper the MCP user wanted, as a proper custom wallpaper, and re-renders. Open question: the wanted background is only baked into the MCP WebP pixels; find its source before building.
+ON HOLD (2026-12-17): wait until the custom-wallpaper background editor work (another clone/agent, branch likely ys/feat/kb-custom-backgrounds) is merged. Then the restore must not just revert: it restores `edit`/`capture` AND sets each edit's background to the gradient/wallpaper the MCP user wanted, as a proper custom wallpaper, and re-renders. Wanted backgrounds REBUILT 2026-12-17 and approved as "good enough": 4 wallpapers (orange 282 pics, purple 128, green 74, blue 60), none of them built-in, in ~/Work/Repositories/axis-local-backups/helply-kb-wallpapers-2026-12-17/ with image-wallpapers.csv (article, position, node id, asset id, alt to wallpaper). Rebuilt from visible edges plus a Laplace gap fill and synthetic grain; not pixel-exact.
 
 **Why:** user asked for a restore plan on 2026-12-17; the comparison query (draft vs old version alignment, edits after MCP run) never ran because the 1Password prompt was dismissed.
 
