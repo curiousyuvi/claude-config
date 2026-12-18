@@ -3,8 +3,8 @@
 ## Gap trigger dedup (done)
 - [Changelog + PR triggers dedup: #2509 + follow-up #2524 MERGED 2026-12-10](project_gap_trigger_dedup_review.md) — done; evals of the new prompts never run
 
-## Helply KB image restore (ACTIVE)
-- [Helply KB images lost edit data to an MCP run; restore ON HOLD for custom-wallpaper feature (2026-12-17)](project_helply_kb_mcp_image_restore.md) — then restore edits AND apply the wanted background properly
+## Helply KB image restore (DONE 2026-12-18)
+- [Helply KB images lost edit data to an MCP run; reframed on saved wallpapers, verified + baked 2026-12-18](project_helply_kb_mcp_image_restore.md) — script uncommitted in ../axis-kb-reframe; MCP tool fix still open
 
 ## Audit fixes (done)
 - [Audit fixes: #2432, #2433, #2435 MERGED 2026-12-08](project_audit_fix_plan.md) — deferred races and unverified prod checks listed inside
