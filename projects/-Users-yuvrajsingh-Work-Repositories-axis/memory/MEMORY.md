@@ -6,6 +6,9 @@
 ## Helply KB image restore (DONE 2026-12-18)
 - [Helply KB images lost edit data to an MCP run; reframed on saved wallpapers, verified + baked 2026-12-18](project_helply_kb_mcp_image_restore.md) — script uncommitted in ../axis-kb-reframe; MCP tool fix still open
 
+## KB AI edits + MCP media (done)
+- [#2709 + #2710 MERGED 2026-12-21](project_kb_ai_edits_mcp_media.md) — leftovers: staging test recording, two worktrees
+
 ## Audit fixes (done)
 - [Audit fixes: #2432, #2433, #2435 MERGED 2026-12-08](project_audit_fix_plan.md) — deferred races and unverified prod checks listed inside
 
