@@ -8,3 +8,4 @@
 - [Ferndesk eval setup](ferndesk-eval-setup.md) — 2026-10-08 trial, 2026-10-13 Pro re-run and code-track test on a stand-in app (Lumen Docs, personal GitHub and Vercel): capture strong, verification never uses the app without code, with code the PR-to-draft loop closes in five minutes.
 - [Groove auth vs app capture](groove-app-capture-auth.md) — Groove capture sign-outs Nov 2026: fixes shipped in PRs 2111/2112/2120/2123, a full reconnect stopped it, root cause unproven; how to debug a recurrence.
 - [Axis local dev control](axis-local-dev-control.md) — the user wants Claude to stop/start/restart Axis local dev itself; op via the 1Password app CLI integration, exact commands, Terminal panel, docker exec for DB; keep it out of the Axis repo.
+- [Groove to Helply KB migration](groove-to-helply-kb-migration.md) — Dec 2026: Yuvraj builds the Instant Docs to Axis KB tools, Matt has the ticket side mostly built; which Groove column to trust.
