@@ -8,7 +8,7 @@ metadata:
   modified: 2026-10-31T09:03:27.200Z
 ---
 
-Started 2026-10-19 (user said to disregard the earlier 2026-09-30 session; those family details were wrong). Floater in father's name covering father, mother, two sisters, all stated to have no PED. Yuvraj is HLA-B27 positive and buys nothing for himself so he doesn't affect the family policy. Family lives in Kanpur, possibly Delhi NCR.
+Started 2026-10-19 (user said to disregard the earlier 2026-09-30 session; those family details were wrong). Floater in father's name covering father, mother, two sisters, all stated to have no PED. Yuvraj is HLA-B27 positive and is not on the family policy (his own search: [[own-health-insurance-search]]). Family lives in Kanpur, possibly Delhi NCR.
 
 **Why:** Wants a plan that passes every clause in the "DON'T Buy Health Insurance" video (no sub-limits, no room cap, no co-pay/zonal co-pay, same-illness restore, daycare, super top-up, wide cashless network) and works at the most hospitals. Do not recommend HDFC ERGO or Aditya Birla (user's rule, reason not given).
 
