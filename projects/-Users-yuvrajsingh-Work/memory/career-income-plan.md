@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: bf6bcb68-8867-461e-be5a-8b7aef18d413
-  modified: 2026-12-25T13:25:53.374Z
+  modified: 2026-12-25T17:09:37.514Z
 ---
 
 On 2026-12-25 Yuvraj asked for a researched plan to raise his income. Facts he stated:
@@ -20,6 +20,8 @@ On 2026-12-25 Yuvraj asked for a researched plan to raise his income. Facts he s
 - Has spare time on some weekdays and full weekends.
 
 My recommendation (mine, not yet accepted by him): ask for the raise in January 2027 at the two-year mark using market rate and scope, not family need. Run a job search in parallel for India-eligible remote AI engineer roles. Build one public RAG/agent project with an eval set outside the support domain, to serve as interview proof and freelance portfolio. Do not quit without a signed offer. Treat micro-SaaS as lowest priority for income, see [[micro-saas-gap-hunting]].
+
+Later the same day he asked about indie game dev (Steam or mobile) because he likes creative work and design. My assessment (mine): weakest option for income in 2027 because the median paid Steam game grosses low thousands of dollars lifetime and results are hit-driven. Reasonable only as a time-boxed creative side project after the income problem is solved. He did not respond to this yet.
 
 Open questions I asked him: where the restriction is written and when it ends, whether his contract allows paid side work, any unvested equity or earn-out, raise history and total years of experience, savings runway.
 
