@@ -172,4 +172,4 @@
 - [Use the existing review flow per article](feedback_use_existing_review_flow.md) — no design questions about review
 
 ## KB settings tools (MCP + Assist)
-- [KB settings tools: #2759 approved + green 2026-12-28, user merges](project_kb_settings_tools.md) — swapped Branding hints, impersonation on wording, evals not rerun
+- [KB settings tools: #2759 MERGED 2026-12-29](project_kb_settings_tools.md) — swapped Branding hints, impersonation on wording, evals not rerun
