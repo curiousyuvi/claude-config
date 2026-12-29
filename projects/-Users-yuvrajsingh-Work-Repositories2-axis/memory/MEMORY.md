@@ -9,3 +9,4 @@
 - [Groove auth vs app capture](groove-app-capture-auth.md) — Groove capture sign-outs Nov 2026: fixes shipped in PRs 2111/2112/2120/2123, a full reconnect stopped it, root cause unproven; how to debug a recurrence.
 - [Axis local dev control](axis-local-dev-control.md) — the user wants Claude to stop/start/restart Axis local dev itself; op via the 1Password app CLI integration, exact commands, Terminal panel, docker exec for DB; keep it out of the Axis repo.
 - [Groove to Helply KB migration](groove-to-helply-kb-migration.md) — Dec 2026: Yuvraj builds the Instant Docs to Axis KB tools, Matt has the ticket side mostly built; which Groove column to trust.
+- [Max two parallel agents](max-two-parallel-agents.md) — never run more than two agents at once; more hangs the machine.
