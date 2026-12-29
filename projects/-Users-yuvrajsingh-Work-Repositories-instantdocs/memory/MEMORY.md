@@ -27,3 +27,4 @@
 - [Local BlockNote render repro](reference_local_blocknote_render_repro.md) — tsx + CSS loader stub + globalThis.React to rerun ServerBlockNoteEditor on saved block JSON; user runs the prod DB read
 - [project_nextjs_16_upgrade.md](project_nextjs_16_upgrade.md) — Next.js upgrade target: 14.2.35 straight to 16.5.3 (decided 2026-12-21); open sub-decisions listed
 - [feedback_plan_strong_implement_default.md](feedback_plan_strong_implement_default.md) — Plans come from the strongest model, implementation runs on Opus: write plans as self-contained hand-over docs
+- [project_help_instantdocs_on_axis.md](project_help_instantdocs_on_axis.md) — help.instantdocs.com is an Axis KB behind Cloudflare, not instantdocs Vercel; test KB hosts elsewhere
