@@ -175,4 +175,4 @@
 - [KB settings tools: #2759 MERGED 2026-12-29](project_kb_settings_tools.md) — swapped Branding hints, impersonation on wording, evals not rerun
 
 ## Demo workspace disconnect (merged, prod check open)
-- [AXIS-5E: #2773 MERGED 2026-12-29](project_demo_integration_disconnect.md) — verify CRM rows clear and Linear job 39163 succeeds before 2026-12-31 10:15 UTC
+- [AXIS-5E: #2773 MERGED 2026-12-29](project_demo_integration_disconnect.md) — CRM verified on prod; only Linear job 39163 left to confirm (retry about 2026-12-29 22:17 UTC)

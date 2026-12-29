@@ -9,4 +9,4 @@ PR GrooveHQ/axis#2773 merged 2026-12-29 16:37 UTC (822b5ad203). Remote Albato de
 
 **Why:** disconnecting the seeded HubSpot, Pipedrive, Salesforce and Linear on production left soft-deleted rows whose purge jobs failed (Sentry AXIS-5E).
 
-**How to apply:** still to verify after the deploy: the hourly CRM scan clears the three CRM rows with no new AXIS-5E event. Linear has no scan: job 39163 on the external_issues queue makes its last retry about 2026-12-31 10:15 UTC, then needs a manual retry. Slack `remove()` probably has the same gap (code read only, not reproduced), proposed as a separate session.
+**How to apply:** checked on production 2026-12-29 17:30 UTC: the 17:00 scan ran the three CRM purges on 822b5ad203 with no failure and no new AXIS-5E event. Still open: Linear job 39163 on external_issues failed attempt 6 of 9 at 16:17 UTC, before the deploy. Its next retry is about 22:17 UTC the same day and should succeed. Slack `remove()` probably has the same gap (code read only, not reproduced), proposed as a separate session.
