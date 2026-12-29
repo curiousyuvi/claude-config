@@ -28,3 +28,4 @@
 - [project_nextjs_16_upgrade.md](project_nextjs_16_upgrade.md) — Next.js upgrade target: 14.2.35 straight to 16.5.3 (decided 2026-12-21); open sub-decisions listed
 - [feedback_plan_strong_implement_default.md](feedback_plan_strong_implement_default.md) — Plans come from the strongest model, implementation runs on Opus: write plans as self-contained hand-over docs
 - [project_help_instantdocs_on_axis.md](project_help_instantdocs_on_axis.md) — help.instantdocs.com is an Axis KB behind Cloudflare, not instantdocs Vercel; test KB hosts elsewhere
+- [project_stripe_webhook_payload_trust.md](project_stripe_webhook_payload_trust.md) — Stripe sub handlers trust payload; hardening deferred 2026-12-29; audit status and keychain-prompt gotcha
