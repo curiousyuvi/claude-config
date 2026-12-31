@@ -1,15 +1,15 @@
 ---
 name: project-stripe-webhook-payload-trust
-description: "Stripe subscription.created/updated handlers trust the event payload (plan, status, customer); hardening deferred by user on 2026-12-29"
+description: "Stripe subscription handlers trust the event payload, and prod has fake paid workspaces; the user said not to pursue either (2026-12-31)"
 metadata:
   node_type: memory
   type: project
-  originSessionId: 5d8b88b9-eb07-47d8-b94c-8a654fbf791f
-  modified: 2026-12-29T17:19:10.923Z
+  originSessionId: edac4575-652e-44ac-9afc-f6a2fbd321db
+  modified: 2026-12-31T12:34:49.596Z
 ---
 
-`handleStripeSubscriptionStatusUpdate` (src/server/helper/subscription.ts) fetches the subscription from Stripe but then uses the event payload's `items`, `status` and `customer`. With a leaked webhook secret, a forged event could set any workspace's plan. The fix is to read those fields from the fetched subscription. The user said "not now" to this hardening on 2026-12-29, after the secret rotation.
+`handleStripeSubscriptionStatusUpdate` (src/server/helper/subscription.ts) uses the event payload's `items`, `status` and `customer` instead of the subscription it fetches from Stripe. On 2026-12-31 the user said not to worry about this. They also said not to match paid workspaces in the DB against Stripe: they put fake test data into production themselves, so mismatches are expected. Example: PRO workspace cmxhmudxm00014440j8egdml7 has no Stripe link.
 
-**Why:** the webhook secret may have leaked in the Dec 2026 incident. An audit on 2026-12-29 matched 39 of 48 paid workspaces to Stripe. 8 older ones were not checked (the Stripe CLI raises a keychain prompt on every call). Workspace cmxhmudxm00014440j8egdml7 is on PRO with no Stripe link, and its source is unknown.
+**Why:** the user decided it, after the Dec 2026 secret rotation and a partial audit.
 
-**How to apply:** bring this up again when someone works on billing or webhooks. Batch Stripe CLI reads into a few list calls, never one call per object.
+**How to apply:** do not raise the payload-trust hardening or a DB-vs-Stripe billing audit again unless the user asks. Separately, never run the Stripe CLI once per object: every live call raises a macOS keychain prompt, so use a few list calls.
