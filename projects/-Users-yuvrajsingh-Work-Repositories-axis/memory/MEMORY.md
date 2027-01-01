@@ -45,6 +45,7 @@
 - [Never attribute AI as author anywhere](feedback_no_claude_author.md)
 - [Always run prose through the humanizer skill](feedback_always_use_humanizer_skill.md) — PRs, reviews, docs, PDFs; draft then humanize
 - [Never commit/push/merge without explicit permission](feedback_no_git_writes_without_permission.md) — finish + run checks, then stop
+- [Local /pr-green skill for Axis](reference_pr_green_skill.md) — `.claude/skills/pr-green`, gitignored; never copy into ~/.claude/skills
 - [Never force-resolve CodeRabbit](feedback_no_coderabbit_force_resolve.md) — read every review incl. outside-diff section, fix, then `@coderabbitai review`
 - [Never visually verify UI myself](feedback_no_visual_verification.md) — user does the looking; measuring via headless browser is fine
 - [Minimum comments in code, usually zero](feedback_minimal_comments.md)
@@ -101,7 +102,7 @@
 - [KB interlink durability = id references](project_kb_interlink_durability.md) — resolve at write/publish, no slug-redirect reliance
 - [KB markdown export: managed vs hand-rolled](project_kb_markdown_serialization_managed_vs_hand_rolled.md)
 - [KB enum magic-string cleanup](project_kb_enum_magic_strings_cleanup.md) — settings enums done; iconType + node type open
-- [KB image/video layout shift = intrinsic dimensions](project_kb_image_layout_shift_dimensions.md) — #2779 MERGED, prod backfill + bake DONE 2027-01-01; speed investigation findings at the end (24 of 38 prod KBs stale and origin-served, R2 host read +125 ms per request, eager 2.6 MB media, cover URL not on CDN); no fix picked yet
+- [KB image/video layout shift = intrinsic dimensions](project_kb_image_layout_shift_dimensions.md) — #2779 MERGED; speed plan: step 1 (prod rebake) DONE, step 2 = PR GrooveHQ/axis#2781 OPEN (auto rebake on version change), steps 3 (media loading) and 4 (edge overhead) not started
 - [KB asset CDN = public Tigris + unsigned immutable URLs](project_kb_asset_cdn_unsigned_urls.md) — per-object ACL by key prefix
 - [KB comments architecture](project_kb_comments_architecture.md) — locked plan, @platejs/comment anchor, Ably outbox
 - [KB comments panel = AppShell right-rail portal](project_kb_comments_panel_island_portal.md)
