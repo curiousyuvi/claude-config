@@ -36,3 +36,13 @@ biggest being `convious` (177 articles, 25 comments) and `instantdocs` (159). An
 to create one; `organizations` rows stand alone, so insert + delete is a clean round trip.
 
 Related: [[project-run-axis-ci-locally]]
+
+Update 2027-01-01: the env list above is no longer enough. What booted `bin/kb-backfill-media-dimensions.ts` locally:
+export every non-`op://` line of `apps/backend/.env`, then `DB_HOST=localhost DB_NAME=<db> APP_ROLE=console
+MAIL_FROM=dev@example.com AI_DIGESTION_BUCKET_NAME=axis-ai SESSION_SECRET=<32 chars> ABLY_ENABLED=false
+BETTER_AUTH_URL=https://api.inbox.helply.localhost FRONTEND_URL=https://inbox.helply.localhost`. `.env.local` is loaded by
+the script itself, and its `KB_ASSET_BUCKET_*` points at the STAGING R2 bucket (`helply-staging`): override the four
+`KB_ASSET_BUCKET_*` vars to local MinIO (`http://localhost:9000`, bucket `axis-kb-assets`, the `BUCKET_*` keys) before
+any run that writes assets. For a write test, copy the dev DB first (`pg_dump axis | psql <scratch db>` inside the
+`axis-postgres` container) and drop it after. The local `axis` DB is a prod copy of the InstantDocs KB but has almost
+no `kb_assets` rows and no files, so asset reads find nothing until you seed both.

@@ -36,3 +36,11 @@ Competitor evidence (fetched + parsed 2026-08-04, not from memory):
   whole mechanism.
 - **Zendesk does not.** Article images carry an author-chosen `width` (250/350/500/600) and never
   `height`, so their help centers shift the same way ours does.
+
+Update 2027-01-01 (branch `ys/fix/kb-media-reserve-space`, uncommitted when written): the "no backfill, re-insert is the
+only cure" line above is out of date. The editor measures on render (`useNaturalSize`), so opening an article measures it.
+Articles nobody opens (InstantDocs imports) still shifted in production. The branch adds: measurement in the import
+(`KbAssetService.pictureSizes`, video sized from its poster), `kb:backfill-media-dimensions` for old content (then
+`kb:artifact-bake <kbId>`), and a 16:9 start frame for an unmeasured video that takes the video's own ratio once known.
+Speed work (CDN cache rule for `cdn.helply.com/kb-assets/*`, lazy loading, smaller files) was deferred by the user until
+the shift fix is seen in production. See [[project_run_app_context_bin_without_op]] for the local smoke recipe.
