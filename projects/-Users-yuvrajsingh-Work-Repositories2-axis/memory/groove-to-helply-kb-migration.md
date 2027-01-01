@@ -13,10 +13,10 @@ Tirth asked Yuvraj (Dec 2026) to build tools for moving Groove customers to Help
 
 **Next:** (1) AI indexing of the test import: done 2027-01-01, $0.19 for 139 articles and 552 pictures (about $0.0003 a picture, one at a time per org, about 15 minutes), 139/139 indexed, 11 of 12 test questions ranked the right article first. The dev OpenRouter key is BYOK: `usage.cost` is 0, the real price is `cost_details.upstream_inference_cost`; (2) a pilot customer KB to measure AI cost.
 
-**Decisions by Yuvraj:** build as drafts and publish last (no hidden KB state); second run updates in place; password wins over sign-in; no article owners; skipped-by-design data (comments, analytics, covers, trash, video projects) is not reported; every fallback is stored; cancel only stops a run; lock and redirect of the source KB and pages outside a KB are left out.
+**Decisions by Yuvraj:** build as drafts and publish last; second run updates in place; password wins over sign-in; no article owners; skipped-by-design data (comments, analytics, covers, trash, video projects) is not reported; every fallback is stored; cancel only stops a run; lock and redirect of the source KB and pages outside a KB are left out.
 
 **How to apply:** in Groove trust `kb_knowledge_bases.migration_status`, not `migration_ended_at` (a 2018 column) nor Instant Docs' `markedCompleteOnGroove`. See [[max-two-parallel-agents]].
 
-**Open question (2027-01-01):** the last review round added `knowledge_bases.import_pending`, which hides a KB (404) until its first import ends. That goes against Yuvraj's earlier "no hidden KB state" decision and was noticed only after the merge; he was told and has to say keep or remove.
+**Hidden until imported (decided 2027-01-01):** Yuvraj chose to keep `knowledge_bases.import_pending`, which hides a KB (404) until its first import ends. This replaces his earlier "no hidden KB state" decision.
 
 **Next:** a pilot customer KB, chosen by Yuvraj. No customer import has been run.
