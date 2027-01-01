@@ -101,7 +101,7 @@
 - [KB interlink durability = id references](project_kb_interlink_durability.md) — resolve at write/publish, no slug-redirect reliance
 - [KB markdown export: managed vs hand-rolled](project_kb_markdown_serialization_managed_vs_hand_rolled.md)
 - [KB enum magic-string cleanup](project_kb_enum_magic_strings_cleanup.md) — settings enums done; iconType + node type open
-- [KB image/video layout shift = intrinsic dimensions](project_kb_image_layout_shift_dimensions.md) — PR GrooveHQ/axis#2779 (import measures + kb:backfill-media-dimensions) MERGED 2027-01-01; prod backfill (3,545 media measured, 0 failed) + bake of 8 KBs DONE same day; next: the deferred speed work, and help.instantdocs.com is served from origin (`x-kb-edge: origin:host-unknown`, TTFB ~1.1s)
+- [KB image/video layout shift = intrinsic dimensions](project_kb_image_layout_shift_dimensions.md) — #2779 MERGED, prod backfill + bake DONE 2027-01-01; speed investigation findings at the end (24 of 38 prod KBs stale and origin-served, R2 host read +125 ms per request, eager 2.6 MB media, cover URL not on CDN); no fix picked yet
 - [KB asset CDN = public Tigris + unsigned immutable URLs](project_kb_asset_cdn_unsigned_urls.md) — per-object ACL by key prefix
 - [KB comments architecture](project_kb_comments_architecture.md) — locked plan, @platejs/comment anchor, Ably outbox
 - [KB comments panel = AppShell right-rail portal](project_kb_comments_panel_island_portal.md)

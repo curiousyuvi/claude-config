@@ -44,3 +44,17 @@ Articles nobody opens (InstantDocs imports) still shifted in production. The bra
 `kb:artifact-bake <kbId>`), and a 16:9 start frame for an unmeasured video that takes the video's own ratio once known.
 Speed work (CDN cache rule for `cdn.helply.com/kb-assets/*`, lazy loading, smaller files) was deferred by the user until
 the shift fix is seen in production. See [[project_run_app_context_bin_without_op]] for the local smoke recipe.
+
+## Speed investigation, 2027-01-01 evening (measured, nothing changed yet)
+
+Corrections to the note above: `help.instantdocs.com` is edge-served again (`x-kb-edge: artifact`, HIT) since the bake; images on `cdn.helply.com` ARE cached (HIT, 1y immutable). The earlier "DYNAMIC" came from a HEAD request, which Cloudflare reports as DYNAMIC.
+
+Verified findings:
+- `kb:artifact-bake --all --check` on prod: 24 of 38 KBs have every artifact stale; all 15 of their hosts I fetched answer `origin:host-unknown`, uncached. `KB_ARTIFACT_VERSION` went to 9 on 2026-12-21 (#2708) and no pipeline step rebakes all KBs; the Worker rejects an artifact whose `v` differs. Not proved that the old files are v8 (no bucket access), only that they differ.
+- Gateway Worker reads the host artifact from R2 on every request, cached scripts included: +125 ms per request from the MRS colo (widget.js, which skips the read, equals the no-worker baseline).
+- KB hosts (customers.helplydocs.com) reach me in India via Marseille (150-200 ms RTT); `cdn.helply.com` via Delhi (20-40 ms). Cause unknown, needs the Cloudflare dashboard.
+- Page `/doc/654-themes`: 2.6 MB of media all eager; 6 of 7 images start below a 900 px viewport; poster is 2560x1440 / 652 KB shown at 720x405. On a 10 Mbit link text paints at ~1.1 s and the poster at ~3.3 s. CLS 0.0001.
+- `/_kb/doc.js` (593 B) is a render-blocking script in `<head>`.
+- Cover banner URL is not rewritten to the CDN: `rewriteKbAssetUrls` needs `"`, `'` or `(` before the URL, but React escapes the quote in the style attribute to `&#x27;`. The browser pays a 302 through the API origin (~535 ms).
+
+**How to apply:** the user has not picked what to fix. Check scripts: scratchpad is gone after reboot; rerun the checks instead of trusting these numbers later.
