@@ -19,3 +19,5 @@ Tirth asked Yuvraj (Dec 2026) to build tools for moving Groove customers to Help
 **Decisions by Yuvraj:** build as drafts and publish last (no hidden KB state); second run updates in place; password wins over sign-in; no article owners; skipped-by-design data (comments, analytics, covers, trash, video projects) is not reported; every fallback is stored; cancel only stops a run; lock and redirect of the source KB and pages outside a KB are left out.
 
 **How to apply:** in Groove trust `kb_knowledge_bases.migration_status`, not `migration_ended_at` (a 2018 column) nor Instant Docs' `markedCompleteOnGroove`. See [[max-two-parallel-agents]].
+
+**In progress (2027-01-01):** wider KB file types built; two fresh reviews done; fixes half applied. Exact state and to-do list: `/private/tmp/claude-501/s/112928947598/scratchpad/NEXT.md` (read it first).
