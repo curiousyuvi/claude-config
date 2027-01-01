@@ -7,10 +7,7 @@ metadata:
 
 Tirth asked Yuvraj (Dec 2026) to build tools for moving Groove customers to Helply V2. Matt has the ticket side mostly built (GrooveHQ/Groove#14748, GrooveHQ/axis#2555), so Yuvraj's part is knowledge bases. Matt's plan: https://app.notion.com/p/406b7d82b70780ac8230f9406ef70fd7. As of 2026-12-31 Matt had not answered Yuvraj's Slack questions (order of tickets and KB, who moves which KB, old Groove links). Payments are out of scope for now.
 
-**Built, uncommitted (2026-12-31):**
-- Axis, main checkout, branch `ys/feat/instantdocs-kb-migration`: new module `apps/backend/src/modules/kb-import/`, migration `Migration20261231142928_KbImportTables`, rebuilt BlockNote converters, MP4 remux in the recorder, old importer deleted, wiki page `kb-import-from-instantdocs.md`.
-- Instant Docs, separate worktree `/Users/yuvrajsingh/Work/Repositories/instantdocs-axis-export`, branch `ys/feat/axis-kb-export-v2`: paged export under `src/server/helper/axis-export/`. Never touch the main instantdocs checkout: it holds other uncommitted work.
-- Reviewed, 13 defects fixed.
+**Shipped 2027-01-01:** Axis importer (`apps/backend/src/modules/kb-import/`, wiki page `kb-import-from-instantdocs.md`) and wider KB file types merged as GrooveHQ/axis#2780 (`961200bee1`), three migrations applied and import routes live in production. Instant Docs paged export live (kroto-learn/instantdocs#2712). Never touch the main instantdocs checkout: it holds other uncommitted work.
 
 **Real import done locally (2026-12-31):** Instant Docs' own KB (kb `cmc0som0q00066nbw88az2xet`, workspace `cmc0shhpx00016nbwq2fyks1z`, read from ID prod) into an isolated stack, compose project `ax-kbimport`, API :13900, web :15900, paid AI off. 155 articles, 837 files, 140 recordings, 0 failures, 4 min; re-run 25 s. It found and fixed: snapshots shifting in the editor (`zoomOriginExact`), list numbers all 1 in the editor, fallbacks closed wrongly, everything seen as edited after a converter version bump, missing file sizes, false zoom fallbacks. **Never touch the old, much-edited InstantDocs KB already in Axis**: import tests go to an isolated database (the shared local `axis-postgres` also has a copy, `instantdocs-eval`).
 
@@ -20,4 +17,6 @@ Tirth asked Yuvraj (Dec 2026) to build tools for moving Groove customers to Help
 
 **How to apply:** in Groove trust `kb_knowledge_bases.migration_status`, not `migration_ended_at` (a 2018 column) nor Instant Docs' `markedCompleteOnGroove`. See [[max-two-parallel-agents]].
 
-**State (2027-01-01):** Instant Docs export merged and live (kroto-learn/instantdocs#2712). Axis importer plus wider file types open as GrooveHQ/axis#2780, CI green; Yuvraj is getting the one approval himself because CodeRabbit skips PRs over 150 files. Next: one more unbiased code quality review, fix genuine findings, then merge, check the deploy, then a pilot customer KB. Read first: `/private/tmp/claude-501/s/112928947598/scratchpad/NEXT.md`.
+**Open question (2027-01-01):** the last review round added `knowledge_bases.import_pending`, which hides a KB (404) until its first import ends. That goes against Yuvraj's earlier "no hidden KB state" decision and was noticed only after the merge; he was told and has to say keep or remove.
+
+**Next:** a pilot customer KB, chosen by Yuvraj. No customer import has been run.
