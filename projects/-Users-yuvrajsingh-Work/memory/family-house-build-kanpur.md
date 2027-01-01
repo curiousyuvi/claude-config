@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: a4f9ff27-7577-4204-89f5-e4ad1753888e
-  modified: 2027-01-01T16:12:23.850Z
+  modified: 2027-01-01T17:29:02.824Z
 ---
 
 Family plans to build their first house, two storeys, for parents, Yuvraj and sisters. Target start about May to June 2027. Nothing decided yet on contractor or budget (as of 2027-01-01).
@@ -23,5 +23,7 @@ Update 2027-01-01: Yuvraj leans to the labour-contract route (thekedar supplies 
 Plan document (Claude Docs): https://claude.ai/artifact/SygGQsgFVR7dGR6KmRP8Jd . It has two tabs, "English" and "हिंदी". Yuvraj asked (2027-01-01) that the Hindi tab be a Hindi-English mix in Devanagari (not pure Hindi, his parents do not read English) and that every change go into both tabs so they stay in sync. Add a row to the change log in both tabs on each update.
 
 Bye-laws finding (official UP Model Building Bye-laws 2025 text): the Rs 1 registration for plots up to 100 sq m applies only in approved layouts and excludes unauthorised colonies (para 2.1.2). Setback under 150 sq m is front 1 m, others 0 (para 3.2.4.1). Road width for a single house is 4 m in built-up area, 9 m in non-built-up area (para 4.1.3), and the plot road is 5.48 m. Open question for KDA: layout status and area category.
+
+Deed checks done 2027-01-01 (details are in the plan document): e-stamp verified genuine, deed found in the igrsup.gov.in index, no second sale of plot 4 by the seller or the co-owner in 2025 or 2026. Encumbrance certificate applied for online the same day (application ID 2202721000004, expected about 2027-01-08, download from igrsup.gov.in under Yuvraj's login). Government sites need him to type each captcha and password; I fill the other fields. IGRS Hindi fields reject English digits and punctuation.
 
 **How to apply:** Reuse these plot facts instead of re-reading the PDF (needs pypdf image extraction, poppler is not installed). Re-check rates, they were Dec 2026 web figures.
