@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: a4f9ff27-7577-4204-89f5-e4ad1753888e
-  modified: 2027-01-01T17:35:02.575Z
+  modified: 2027-01-01T18:05:01.336Z
 ---
 
 Family plans to build their first house, two storeys, for parents, Yuvraj and sisters. Target start about May to June 2027. Nothing decided yet on contractor or budget (as of 2027-01-01).
@@ -27,5 +27,7 @@ Bye-laws finding (official UP Model Building Bye-laws 2025 text): the Rs 1 regis
 Deed checks done 2027-01-01 (details are in the plan document): e-stamp verified genuine, deed found in the igrsup.gov.in index, no second sale of plot 4 by the seller or the co-owner in 2025 or 2026. Encumbrance certificate applied for online the same day (application ID 2202721000004, expected about 2027-01-08, download from igrsup.gov.in under Yuvraj's login). Government sites need him to type each captcha and password; I fill the other fields. IGRS Hindi fields reject English digits and punctuation.
 
 Khatauni (upbhulekh.gov.in, no captcha needed, village "Jaroli" code 220337, khata 00066, khasra 717) read 2027-01-01: mutation in Aruna Devi's name is not done. The section 80 order recorded there is subject to a KDA objection and says map approval is compulsory before construction, so the Rs 1 registration route is unlikely to be enough.
+
+UP Revenue Court system (RCCMS) is at vaad.up.gov.in; the old vaad.up.nic.in does not open. Cases on khasra 717 (read 2027-01-01): 40 listed, none pending, no mutation case yet for Aruna Devi. Direct status link: https://vaad.up.gov.in/rcms_metro/Search_by_unique_gata_code.aspx?village_code_census=220337&gata_unique_code=2203370717000012
 
 **How to apply:** Reuse these plot facts instead of re-reading the PDF (needs pypdf image extraction, poppler is not installed). Re-check rates, they were Dec 2026 web figures.

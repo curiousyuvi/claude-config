@@ -20,3 +20,5 @@ Tirth asked Yuvraj (Dec 2026) to build tools for moving Groove customers to Help
 **Hidden until imported (decided 2027-01-01):** Yuvraj chose to keep `knowledge_bases.import_pending`, which hides a KB (404) until its first import ends. This replaces his earlier "no hidden KB state" decision.
 
 **Next:** a pilot customer KB, chosen by Yuvraj. No customer import has been run.
+
+**Production test plan (2027-01-01):** Yuvraj wants a test on prod, then the copies deleted quietly. Our own KBs cover it (the new importer never touches the old migrated copies; give a different `slug`): Groove `cmgw4r39j01cetx34fh9nolcx` (ws `cmgw4qwcb015ktx34e0lgku3z`, password + sign-in, Hindi), Groove `cmj8ucuf901xri6e01c692gs3` (ws `cmj8ucn3h01qni6e0obeuiyf0`, Groove origin), Helply `cmhvt6ehz000ml4g5kgr54oax` (ws `cmhvt5ytu0009tl4vceg2su46`, 312 snapshots, custom domain). Blocked: Axis prod's `INSTANTDOCS_PRESHARED_KEY` differs from the key Instant Docs prod accepts (`PRESHARED_KEY_WITH_HELPLY`), so an import would stop at the manifest. Needs from Yuvraj: fix the key in 1Password and redeploy, an empty Axis prod workspace id, a yes to about $0.60 of AI indexing (cap $1).
