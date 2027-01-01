@@ -74,3 +74,17 @@ Verified findings:
 User allowed steps 3 and 4 to be one PR if that is sound. My split, told to the user:
 - **PR A (start now, no decision needed): reader markup.** New branch from fresh master, e.g. `ys/perf/kb-reader-media-loading`. (1) first media in the article body eager + `fetchpriority="high"`, later images `loading="lazy" decoding="async"`; (2) video with a poster gets `preload="none"`; (3) `rewriteKbAssetUrls` (`apps/backend/src/modules/kb-public/reader/kb-asset-cdn.util.ts`) must also match a URL after the escaped quote `&#x27;` (cover banner `--kb-cover:url(&#x27;https://next.helply.com/api/kb-assets/...`); (4) `/_kb/doc.js` is a blocking `<script>` in `<head>`: inline the theme part, defer the rest. Apply at render time, not publish time (reader serves stored publish-time HTML; find where the stored body enters the page). Keep `width`/`height` from #2779. Golden snapshots will change (regen with `-u` from apps/backend). Measure before/after with the headless script (old scratchpad may be gone: recreate; 10 Mbit + 40 ms throttle, page https://help.instantdocs.com/doc/654-themes, baseline text ~1.1 s, poster ~3.3 s, CLS 0.0001). Do not commit or open a PR until the user asks; they usually then ask for the strict review in a subagent and `/pr-green`.
 - **PR B (separate, needs the user's decision first): edge worker host-answer cache.** `apps/kb-edge/src/index.ts:192` reads the host artifact from R2 (bucket in WNAM) on every request, +125 ms. Caching it for N seconds means a KB changed from public to private can stay open N seconds more. I recommended 30 s; the user has not yet said yes. Kept apart because it is an access-rule trade-off in the auth boundary, while PR A is markup only.
+
+
+## PR A state, 2027-01-02 (supersedes the RESUME block above for step 3)
+
+Branch `ys/perf/kb-reader-media-loading` (from master `eb31ff888a`), all UNCOMMITTED, no PR yet; user has not asked for a commit.
+- `reader/kb-media-loading.util.ts` `deferProseMedia`, called in `ProseBody`: lazy + async decode on sized images after the first media; `preload="none"` on a video with a poster.
+- `rewriteKbAssetUrls` lookbehind now also accepts `&#x27;` (cover image goes to the CDN directly).
+- Specs added; kb-public unit 588+ pass, goldens unchanged, typecheck only the known local-file errors. Wiki section added.
+- Measured with the branch functions on the live page (10 Mbit + 40 ms, 6 runs): LCP 3.3 s to 2.1 s, transfer 9.3 MB to 2.0 MB, FCP and CLS unchanged.
+- Dropped after measuring: `defer` on doc.js (no FCP gain; would also need a CSP hash) and a poster preload link (no gain).
+- Trade-off the user must accept: with `preload="none"` the player shows no duration before play.
+- After merge + deploy the baked pages change only after `kb:artifact-bake --all` (no artifact version bump planned, to avoid the origin fallback window).
+- Measurement scripts: `/private/tmp/claude-501/s/756703784971/scratchpad/variants4.mjs` (may be cleaned).
+- PR B (edge host-answer cache, 30 s) still waits for the user's decision.
