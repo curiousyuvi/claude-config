@@ -102,7 +102,7 @@
 - [KB interlink durability = id references](project_kb_interlink_durability.md) — resolve at write/publish, no slug-redirect reliance
 - [KB markdown export: managed vs hand-rolled](project_kb_markdown_serialization_managed_vs_hand_rolled.md)
 - [KB enum magic-string cleanup](project_kb_enum_magic_strings_cleanup.md) — settings enums done; iconType + node type open
-- [KB image/video layout shift = intrinsic dimensions](project_kb_image_layout_shift_dimensions.md) — #2779 MERGED; speed plan: step 1 (prod rebake) DONE, step 2 = PR GrooveHQ/axis#2781 OPEN (auto rebake on version change), steps 3 (media loading) and 4 (edge overhead) not started
+- [KB image/video layout shift = intrinsic dimensions](project_kb_image_layout_shift_dimensions.md) — #2779 + #2781 MERGED and prod-verified (auto rebake on artifact version change, all 38 KBs stamped 2027-01-02); speed plan steps 3 (media loading) and 4 (edge overhead) not started
 - [KB asset CDN = public Tigris + unsigned immutable URLs](project_kb_asset_cdn_unsigned_urls.md) — per-object ACL by key prefix
 - [KB comments architecture](project_kb_comments_architecture.md) — locked plan, @platejs/comment anchor, Ably outbox
 - [KB comments panel = AppShell right-rail portal](project_kb_comments_panel_island_portal.md)
