@@ -28,6 +28,8 @@ Deed checks done 2027-01-01 (details are in the plan document): e-stamp verified
 
 Khatauni (upbhulekh.gov.in, no captcha needed, village "Jaroli" code 220337, khata 00066, khasra 717) read 2027-01-01: mutation in Aruna Devi's name is not done. The section 80 order recorded there is subject to a KDA objection and says map approval is compulsory before construction, so the Rs 1 registration route is unlikely to be enough.
 
+Dad says the colony is KDA approved (2 Jan 2027). NOT verified: no list on kdaindia.co.in, nothing found in web searches incl. UP RERA (portal itself not searched), deed shows no layout approval (only a site plan stamped by a KDA-approved SURVEYOR, a likely mix-up), IGRS files the plot under "Jarauli Anya" not "Jarauli KDA", KDA objected in the s.80 case. Proof needed: layout approval letter number and date plus the stamped layout map showing plot 4, checked at the KDA office.
+
 Parents said (Jan 2027) that because of "rule 143" no mutation is needed. Checked: old s.143 UPZALR = s.80 Revenue Code; it only changes land use. Allahabad HC, Sunita Mishra v. Board of Revenue, 31 Jan 2024 (indiankanoon.org/doc/133752352, paras 35-47) holds mutation continues after the declaration (s.83). Another buyer's mutation here was ordered in April 2026, after the Oct 2024 order. Note added to both doc tabs.
 
 UP Revenue Court system (RCCMS) is at vaad.up.gov.in; the old vaad.up.nic.in does not open. Cases on khasra 717 (read 2027-01-01): 40 listed, none pending, no mutation case yet for Aruna Devi. Direct status link: https://vaad.up.gov.in/rcms_metro/Search_by_unique_gata_code.aspx?village_code_census=220337&gata_unique_code=2203370717000012
