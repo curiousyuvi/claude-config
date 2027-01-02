@@ -96,3 +96,6 @@ Branch `ys/perf/kb-reader-media-loading` (from master `eb31ff888a`), all UNCOMMI
 - Branch `ys/feat/kb-video-posters`, stacked on PR A, UNCOMMITTED until the user asks: start button in `/_kb/video.js`, `KbVideoPosterService` (ffmpeg at upload, no job, no column), backfill through `kb:backfill-media-dimensions`.
 - After that PR deploys: run the backfill in prod, then bake the KBs it lists.
 - PR B (30 s host cache in the edge worker) still waits for the user's decision.
+
+CORRECTION 2027-01-02: reader markup/CSS changes need NO rebake. The edge worker renders from baked data and its cache key holds `RENDER_BUILD`, so a worker deploy reaches every page. The "run `kb:artifact-bake --all` after deploy" line in the GrooveHQ/axis#2783 description is wrong; fix it with `gh pr edit`. Only the poster backfill needs a bake of the KBs it lists.
+Strict review of both branches done and fixed locally (ffmpeg SIGKILL + format whitelist, `run-ffmpeg.ts`, poster set after node insert); still uncommitted.
