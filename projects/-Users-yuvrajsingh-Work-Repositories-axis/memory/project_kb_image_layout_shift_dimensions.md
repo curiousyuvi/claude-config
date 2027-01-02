@@ -88,3 +88,11 @@ Branch `ys/perf/kb-reader-media-loading` (from master `eb31ff888a`), all UNCOMMI
 - After merge + deploy the baked pages change only after `kb:artifact-bake --all` (no artifact version bump planned, to avoid the origin fallback window).
 - Measurement scripts: `/private/tmp/claude-501/s/756703784971/scratchpad/variants4.mjs` (may be cleaned).
 - PR B (edge host-answer cache, 30 s) still waits for the user's decision.
+
+## State 2027-01-02 evening (supersedes "PR A state" above)
+
+- PR A = GrooveHQ/axis#2783, open. After its deploy: `kb:artifact-bake --all`.
+- User wants the InstantDocs look: poster + centered round play button, player UI only after the click. Rejected Cloudflare frame extraction (100 MB / 10 min limits).
+- Branch `ys/feat/kb-video-posters`, stacked on PR A, UNCOMMITTED until the user asks: start button in `/_kb/video.js`, `KbVideoPosterService` (ffmpeg at upload, no job, no column), backfill through `kb:backfill-media-dimensions`.
+- After that PR deploys: run the backfill in prod, then bake the KBs it lists.
+- PR B (30 s host cache in the edge worker) still waits for the user's decision.
